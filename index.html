@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gut Health Guide</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=boska@400,500,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root,[data-theme="light"]{
+      --text-xs:clamp(.75rem,.7rem + .25vw,.875rem);
+      --text-sm:clamp(.875rem,.8rem + .35vw,1rem);
+      --text-base:clamp(1rem,.95rem + .25vw,1.125rem);
+      --text-lg:clamp(1.125rem,1rem + .75vw,1.5rem);
+      --text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);
+      --text-2xl:clamp(2rem,1.2rem + 2.5vw,3.5rem);
+      --color-bg:#f7f6f2;
+      --color-surface:#fcfbf8;
+      --color-surface-2:#f2efe9;
+      --color-border:#ddd8cf;
+      --color-text:#28251d;
+      --color-text-muted:#6e6b64;
+      --color-primary:#01696f;
+      --color-primary-hover:#0c4e54;
+      --color-primary-soft:#d9eeed;
+      --color-warning:#d19900;
+      --color-shadow:0 18px 45px rgba(40,37,29,.08);
+      --radius-sm:.5rem;--radius-md:.75rem;--radius-lg:1rem;--radius-xl:1.5rem;--radius-full:999px;
+      --font-display:'Boska',Georgia,serif;
+      --font-body:'Satoshi',Inter,sans-serif;
+    }
+    [data-theme="dark"]{
+      --color-bg:#171614;--color-surface:#201f1c;--color-surface-2:#282723;
+      --color-border:#3b3934;--color-text:#ece9e1;--color-text-muted:#b9b4aa;
+      --color-primary:#62aab0;--color-primary-hover:#88c3c8;--color-primary-soft:#20383a;
+      --color-warning:#e8af34;--color-shadow:0 18px 45px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{
+      font-family:var(--font-body);font-size:var(--text-base);line-height:1.65;
+      color:var(--color-text);
+      background:
+        radial-gradient(circle at top right,rgba(1,105,111,.10),transparent 28%),
+        radial-gradient(circle at left 20%,rgba(209,153,0,.10),transparent 24%),
+        var(--color-bg);
+      min-height:100vh;
+    }
+
+    /* ── HEADER ── */
+    header{
+      position:sticky;top:0;z-index:50;
+      border-bottom:1px solid #cec8bb;
+      box-shadow:0 2px 8px rgba(40,37,29,0.07);
+      background-color:#f8f5ef;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23c8bfae' stroke-width='0.7' opacity='0.55'%3E%3C!-- central diamond --%3E%3Cpath d='M60 18 L72 30 L60 42 L48 30 Z'/%3E%3C!-- top leaf spray --%3E%3Cpath d='M60 18 C60 18 55 10 52 6 C50 3 53 1 55 4 C57 7 60 12 60 18Z'/%3E%3Cpath d='M60 18 C60 18 65 10 68 6 C70 3 67 1 65 4 C63 7 60 12 60 18Z'/%3E%3Cpath d='M60 18 C58 14 52 12 48 10 C45 8 45 5 48 7 C52 9 57 14 60 18Z'/%3E%3Cpath d='M60 18 C62 14 68 12 72 10 C75 8 75 5 72 7 C68 9 63 14 60 18Z'/%3E%3C!-- bottom leaf spray --%3E%3Cpath d='M60 42 C60 42 55 50 52 54 C50 57 53 59 55 56 C57 53 60 48 60 42Z'/%3E%3Cpath d='M60 42 C60 42 65 50 68 54 C70 57 67 59 65 56 C63 53 60 48 60 42Z'/%3E%3Cpath d='M60 42 C58 46 52 48 48 50 C45 52 45 55 48 53 C52 51 57 46 60 42Z'/%3E%3Cpath d='M60 42 C62 46 68 48 72 50 C75 52 75 55 72 53 C68 51 63 46 60 42Z'/%3E%3C!-- side acanthus left --%3E%3Cpath d='M48 30 C44 28 38 26 34 28 C30 30 31 34 35 33 C39 32 44 30 48 30Z'/%3E%3Cpath d='M48 30 C44 32 40 36 36 36 C32 36 31 32 35 32 C39 32 44 30 48 30Z'/%3E%3Cpath d='M34 28 C30 24 26 22 24 18 C22 14 25 12 27 15 C29 18 32 24 34 28Z'/%3E%3Cpath d='M36 36 C32 40 28 42 24 46 C20 50 22 54 25 51 C28 48 32 42 36 36Z'/%3E%3C!-- side acanthus right --%3E%3Cpath d='M72 30 C76 28 82 26 86 28 C90 30 89 34 85 33 C81 32 76 30 72 30Z'/%3E%3Cpath d='M72 30 C76 32 80 36 84 36 C88 36 89 32 85 32 C81 32 76 30 72 30Z'/%3E%3Cpath d='M86 28 C90 24 94 22 96 18 C98 14 95 12 93 15 C91 18 88 24 86 28Z'/%3E%3Cpath d='M84 36 C88 40 92 42 96 46 C100 50 98 54 95 51 C92 48 88 42 84 36Z'/%3E%3C!-- corner flourish top-left --%3E%3Cpath d='M0 0 C5 8 10 12 14 18 C16 22 13 25 11 22 C8 18 4 10 0 0Z'/%3E%3Cpath d='M0 0 C8 5 12 10 18 14 C22 16 25 13 22 11 C18 8 10 4 0 0Z'/%3E%3C!-- corner flourish top-right --%3E%3Cpath d='M120 0 C115 8 110 12 106 18 C104 22 107 25 109 22 C112 18 116 10 120 0Z'/%3E%3Cpath d='M120 0 C112 5 108 10 102 14 C98 16 95 13 98 11 C102 8 110 4 120 0Z'/%3E%3C!-- corner flourish bottom-left --%3E%3Cpath d='M0 120 C5 112 10 108 14 102 C16 98 13 95 11 98 C8 102 4 110 0 120Z'/%3E%3Cpath d='M0 120 C8 115 12 110 18 106 C22 104 25 107 22 109 C18 112 10 116 0 120Z'/%3E%3C!-- corner flourish bottom-right --%3E%3Cpath d='M120 120 C115 112 110 108 106 102 C104 98 107 95 109 98 C112 102 116 110 120 120Z'/%3E%3Cpath d='M120 120 C112 115 108 110 102 106 C98 104 95 107 98 109 C102 112 110 116 120 120Z'/%3E%3C!-- mid edge connectors --%3E%3Cpath d='M60 0 C58 4 56 8 55 12 C54 15 57 16 59 13 C60 10 60 5 60 0Z'/%3E%3Cpath d='M60 0 C62 4 64 8 65 12 C66 15 63 16 61 13 C60 10 60 5 60 0Z'/%3E%3Cpath d='M60 120 C58 116 56 112 55 108 C54 105 57 104 59 107 C60 110 60 115 60 120Z'/%3E%3Cpath d='M60 120 C62 116 64 112 65 108 C66 105 63 104 61 107 C60 110 60 115 60 120Z'/%3E%3Cpath d='M0 60 C4 58 8 56 12 55 C15 54 16 57 13 59 C10 60 5 60 0 60Z'/%3E%3Cpath d='M0 60 C4 62 8 64 12 65 C15 66 16 63 13 61 C10 60 5 60 0 60Z'/%3E%3Cpath d='M120 60 C116 58 112 56 108 55 C105 54 104 57 107 59 C110 60 115 60 120 60Z'/%3E%3Cpath d='M120 60 C116 62 112 64 108 65 C105 66 104 63 107 61 C110 60 115 60 120 60Z'/%3E%3C!-- small dot accents --%3E%3Ccircle cx='60' cy='30' r='2' fill='%23c8bfae' stroke='none' opacity='0.5'/%3E%3Ccircle cx='30' cy='60' r='1.5' fill='%23c8bfae' stroke='none' opacity='0.4'/%3E%3Ccircle cx='90' cy='60' r='1.5' fill='%23c8bfae' stroke='none' opacity='0.4'/%3E%3Ccircle cx='0' cy='0' r='2' fill='%23c8bfae' stroke='none' opacity='0.4'/%3E%3Ccircle cx='120' cy='0' r='2' fill='%23c8bfae' stroke='none' opacity='0.4'/%3E%3Ccircle cx='0' cy='120' r='2' fill='%23c8bfae' stroke='none' opacity='0.4'/%3E%3Ccircle cx='120' cy='120' r='2' fill='%23c8bfae' stroke='none' opacity='0.4'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat:repeat;
+      background-size:120px 120px;
+    }
+    [data-theme="dark"] header{
+      background-color:#f8f5ef;
+      border-bottom:1px solid #cec8bb;
+      box-shadow:0 2px 8px rgba(40,37,29,0.07);
+    }
+    .nav{
+      width:min(1160px,calc(100% - 2rem));margin:0 auto;
+      display:flex;align-items:center;justify-content:space-between;gap:1rem;
+      padding:.9rem 0;
+    }
+    .brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;}
+    .logo{
+      width:40px;height:40px;border-radius:12px;
+      background:var(--color-primary-soft);
+      display:grid;place-items:center;color:var(--color-primary);
+      box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--color-primary) 20%,transparent);
+      flex-shrink:0;
+    }
+    .brand-name{font-weight:700;letter-spacing:-.02em;line-height:1.1;}
+    .brand-sub{font-size:var(--text-xs);color:var(--color-text-muted);}
+    .nav-right{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;}
+    .pill-btn{
+      min-height:40px;border-radius:var(--radius-full);border:1px solid var(--color-border);
+      background:var(--color-surface);color:var(--color-text);cursor:pointer;
+      padding:0 1rem;display:inline-flex;align-items:center;gap:.4rem;
+      text-decoration:none;font-size:var(--text-sm);font-family:inherit;
+      transition:.18s ease;white-space:nowrap;
+    }
+    .pill-btn:hover{border-color:var(--color-primary);color:var(--color-primary);}
+
+    /* ── SEARCH ── */
+    .search-wrap{
+      width:min(1160px,calc(100% - 2rem));margin:0 auto;
+      padding:1.5rem 0 .5rem;
+    }
+    .search-box{
+      position:relative;max-width:560px;
+    }
+    .search-box input{
+      width:100%;padding:.75rem 1rem .75rem 2.8rem;
+      border-radius:var(--radius-full);border:1.5px solid var(--color-border);
+      background:var(--color-surface);color:var(--color-text);
+      font-family:inherit;font-size:var(--text-sm);
+      outline:none;transition:.2s;
+    }
+    .search-box input:focus{border-color:var(--color-primary);box-shadow:0 0 0 3px var(--color-primary-soft);}
+    .search-box svg{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);color:var(--color-text-muted);pointer-events:none;}
+    #searchClear{
+      position:absolute;right:.85rem;top:50%;transform:translateY(-50%);
+      background:none;border:none;cursor:pointer;color:var(--color-text-muted);
+      font-size:1.1rem;display:none;padding:0;
+    }
+
+    /* ── HERO ── */
+    .hero{
+      width:min(1160px,calc(100% - 2rem));margin:0 auto;
+      padding:clamp(2.5rem,6vw,5rem) 0 2.5rem;
+      display:grid;gap:2rem;grid-template-columns:1.3fr .7fr;align-items:start;
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:.5rem;
+      border:1px solid var(--color-border);border-radius:var(--radius-full);
+      background:var(--color-surface);padding:.4rem .85rem;color:var(--color-text-muted);
+      font-size:var(--text-sm);margin-bottom:1rem;
+    }
+    h1{
+      font-family:var(--font-display);font-size:var(--text-2xl);
+      line-height:1.02;letter-spacing:-.03em;margin:.5rem 0 1rem;
+    }
+    .hero-sub{color:var(--color-text-muted);max-width:58ch;line-height:1.7;}
+    .badge-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;}
+    .badge{
+      padding:.4rem .75rem;border-radius:var(--radius-full);
+      background:var(--color-primary-soft);color:var(--color-primary);
+      font-size:var(--text-sm);font-weight:600;
+    }
+    .hero-card{
+      background:var(--color-surface);border:1px solid var(--color-border);
+      border-radius:var(--radius-xl);box-shadow:var(--color-shadow);padding:1.5rem;
+    }
+    .hero-card h2{font-size:var(--text-lg);margin-bottom:.5rem;}
+    .hero-card .sub{font-size:var(--text-sm);color:var(--color-text-muted);margin-bottom:1.25rem;}
+    .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;}
+    .stat{
+      padding:.9rem;border-radius:var(--radius-lg);
+      background:var(--color-surface-2);border:1px solid var(--color-border);
+    }
+    .stat strong{display:block;font-size:var(--text-lg);line-height:1.2;}
+    .stat span{font-size:var(--text-xs);color:var(--color-text-muted);}
+    .callout{
+      border-left:4px solid var(--color-primary);padding:.9rem 1.1rem;
+      background:var(--color-primary-soft);border-radius:0 var(--radius-lg) var(--radius-lg) 0;
+      margin-top:1.25rem;font-size:var(--text-sm);line-height:1.6;
+    }
+
+    /* ── MAIN GRID ── */
+    .main-wrap{width:min(1160px,calc(100% - 2rem));margin:0 auto;}
+    .layout{display:grid;grid-template-columns:256px minmax(0,1fr);gap:1.5rem;align-items:start;}
+
+    /* ── SIDEBAR ── */
+    .sidebar{
+      position:sticky;top:76px;
+      background:var(--color-surface);border:1px solid var(--color-border);
+      border-radius:var(--radius-xl);padding:1.25rem;box-shadow:var(--color-shadow);
+    }
+    .sidebar h2{font-size:1rem;font-weight:700;margin-bottom:.75rem;}
+    .sidebar-nav{display:grid;gap:.25rem;}
+    .sidebar-nav a{
+      text-decoration:none;color:var(--color-text-muted);padding:.6rem .85rem;
+      border-radius:var(--radius-md);border:1px solid transparent;
+      font-size:var(--text-sm);transition:.15s ease;display:flex;align-items:center;gap:.5rem;
+    }
+    .sidebar-nav a:hover,.sidebar-nav a.active{
+      color:var(--color-primary);background:var(--color-primary-soft);
+      border-color:color-mix(in srgb,var(--color-primary) 18%,transparent);
+    }
+    .progress-block{margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--color-border);}
+    .progress-label{font-size:var(--text-sm);font-weight:600;margin-bottom:.5rem;}
+    .progress-bar{height:10px;background:var(--color-surface-2);border-radius:var(--radius-full);overflow:hidden;border:1px solid var(--color-border);}
+    .progress-fill{width:0%;height:100%;background:linear-gradient(90deg,var(--color-primary),var(--color-warning));transition:width .3s ease;}
+    .progress-meta{margin-top:.4rem;font-size:var(--text-xs);color:var(--color-text-muted);}
+
+    /* ── CONTENT ── */
+    .content{display:grid;gap:1.25rem;padding-bottom:4rem;}
+    .section-card{
+      background:var(--color-surface);border:1px solid var(--color-border);
+      border-radius:var(--radius-xl);box-shadow:var(--color-shadow);
+      overflow:hidden;
+    }
+
+    /* Accordion header */
+    .acc-head{
+      width:100%;background:none;border:none;cursor:pointer;
+      padding:1.4rem 1.6rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+      text-align:left;font-family:inherit;color:var(--color-text);
+      transition:.15s ease;
+    }
+    .acc-head:hover{background:var(--color-surface-2);}
+    .acc-title{display:flex;align-items:center;gap:.6rem;}
+    .acc-emoji{font-size:1.3rem;line-height:1;}
+    .acc-label{font-size:var(--text-lg);font-weight:700;letter-spacing:-.01em;}
+    .acc-meta{font-size:var(--text-xs);color:var(--color-text-muted);margin-top:.2rem;}
+    .acc-chevron{
+      width:28px;height:28px;border-radius:50%;background:var(--color-surface-2);
+      border:1px solid var(--color-border);display:grid;place-items:center;
+      flex-shrink:0;transition:transform .25s ease;
+      color:var(--color-text-muted);
+    }
+    .acc-head[aria-expanded="true"] .acc-chevron{transform:rotate(180deg);background:var(--color-primary-soft);color:var(--color-primary);}
+
+    /* Accordion body */
+    .acc-body{
+      display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease;
+    }
+    .acc-body.open{grid-template-rows:1fr;}
+    .acc-inner{overflow:hidden;}
+    .acc-content{padding:0 1.6rem 1.6rem;}
+
+    /* Content elements */
+    .prose p{color:var(--color-text-muted);line-height:1.75;margin-bottom:1rem;}
+    .prose p:last-child{margin-bottom:0;}
+    .two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin-top:1.1rem;}
+    .tip-card{
+      background:var(--color-surface-2);border:1px solid var(--color-border);
+      border-radius:var(--radius-lg);padding:1.1rem;
+    }
+    .tip-card h3{font-size:var(--text-sm);font-weight:700;margin-bottom:.35rem;}
+    .tip-card p{font-size:var(--text-sm);color:var(--color-text-muted);line-height:1.6;margin:0;}
+    .detail-callout{
+      border-left:4px solid var(--color-primary);padding:.85rem 1rem;
+      background:var(--color-primary-soft);border-radius:0 var(--radius-lg) var(--radius-lg) 0;
+      margin-top:1.1rem;font-size:var(--text-sm);line-height:1.65;color:var(--color-text);
+    }
+    .warn-callout{
+      border-left:4px solid var(--color-warning);padding:.85rem 1rem;
+      background:color-mix(in srgb,var(--color-warning) 12%,var(--color-surface));
+      border-radius:0 var(--radius-lg) var(--radius-lg) 0;
+      margin-top:1.1rem;font-size:var(--text-sm);line-height:1.65;color:var(--color-text);
+    }
+
+    /* Checklist */
+    .checklist-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin-top:1rem;}
+    .cl-card{
+      background:var(--color-surface-2);border:1px solid var(--color-border);
+      border-radius:var(--radius-lg);padding:1.1rem;
+    }
+    .cl-card h3{font-size:var(--text-sm);font-weight:700;margin-bottom:.75rem;}
+    .cl-items{display:grid;gap:.4rem;}
+    .cl-item{
+      display:flex;align-items:flex-start;gap:.6rem;
+      padding:.55rem .7rem;border-radius:var(--radius-md);
+      border:1px solid transparent;
+      cursor:pointer;transition:.15s ease;
+    }
+    .cl-item:hover{background:var(--color-surface);border-color:var(--color-border);}
+    .cl-item.done{opacity:.55;text-decoration:line-through;}
+    .cl-item input{margin-top:.18rem;width:1.1rem;height:1.1rem;accent-color:var(--color-primary);cursor:pointer;flex-shrink:0;}
+    .cl-item span{font-size:var(--text-sm);line-height:1.5;}
+
+    /* Search highlight */
+    mark{background:color-mix(in srgb,var(--color-warning) 28%,transparent);border-radius:2px;padding:0 2px;}
+
+    /* No results */
+    .no-results{text-align:center;padding:3rem 1rem;color:var(--color-text-muted);display:none;}
+
+    footer{
+      width:min(1160px,calc(100% - 2rem));margin:0 auto;
+      padding:2rem 0 4rem;border-top:1px solid var(--color-border);
+      color:var(--color-text-muted);font-size:var(--text-sm);
+    }
+
+    @media(max-width:900px){
+      .hero,.layout{grid-template-columns:1fr;}
+      .sidebar{position:static;}
+      .two-col,.checklist-grid{grid-template-columns:1fr;}
+      h1{max-width:100%;}
+    }
+    @media(max-width:580px){
+      .stats{grid-template-columns:1fr 1fr;}
+      .nav{flex-wrap:wrap;}
+    }
+  </style>
+</head>
+<body>
+
+<a href="#content" style="position:absolute;left:-999px;background:var(--color-primary);color:#fff;padding:.5rem 1rem;border-radius:var(--radius-sm)">Skip to content</a>
+
+<!-- HEADER -->
+<header>
+  <div class="nav">
+    <a class="brand" href="javascript:void(0)" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      <span class="logo" style="background:#28251d;box-shadow:inset 0 0 0 1px #3b3834;">
+        <svg width="26" height="26" viewBox="-42 -46 84 92" xmlns="http://www.w3.org/2000/svg">
+          <!-- large intestine frame -->
+          <path d="M-32,-36 Q-40,-36 -40,-28 Q-40,20 -32,28 Q-22,36 0,36 Q22,36 32,28 Q40,20 40,0 Q40,-36 24,-40 Q12,-44 0,-44 Q-18,-44 -28,-38 Q-32,-36 -32,-36Z" fill="#3d3525" stroke="#d19900" stroke-width="2.2" stroke-linejoin="round"/>
+          <!-- haustral bubbles top -->
+          <ellipse cx="-18" cy="-44" rx="7" ry="4.5" fill="#3d3525" stroke="#d19900" stroke-width="1.8"/>
+          <ellipse cx="-4"  cy="-47" rx="7" ry="4.5" fill="#3d3525" stroke="#d19900" stroke-width="1.8"/>
+          <ellipse cx="12"  cy="-46" rx="6.5" ry="4.5" fill="#3d3525" stroke="#d19900" stroke-width="1.8"/>
+          <ellipse cx="26"  cy="-42" rx="5.5" ry="4.5" fill="#3d3525" stroke="#d19900" stroke-width="1.8"/>
+          <!-- bubbles right -->
+          <ellipse cx="42" cy="-16" rx="4.5" ry="6" fill="#3d3525" stroke="#d19900" stroke-width="1.8"/>
+          <ellipse cx="42" cy="2"   rx="4.5" ry="6" fill="#3d3525" stroke="#d19900" stroke-width="1.8"/>
+          <ellipse cx="41" cy="18"  rx="4.5" ry="5.5" fill="#3d3525" stroke="#d19900" stroke-width="1.8"/>
+          <!-- bubbles left -->
+          <ellipse cx="-42" cy="-10" rx="4.5" ry="6" fill="#3d3525" stroke="#d19900" stroke-width="1.8"/>
+          <ellipse cx="-42" cy="8"   rx="4.5" ry="6" fill="#3d3525" stroke="#d19900" stroke-width="1.8"/>
+          <!-- bubbles bottom -->
+          <ellipse cx="-18" cy="36" rx="7"   ry="4.5" fill="#3d3525" stroke="#d19900" stroke-width="1.8"/>
+          <ellipse cx="-4"  cy="38" rx="7"   ry="4.5" fill="#3d3525" stroke="#d19900" stroke-width="1.8"/>
+          <ellipse cx="12"  cy="38" rx="6.5" ry="4.5" fill="#3d3525" stroke="#d19900" stroke-width="1.8"/>
+          <!-- small intestine coils -->
+          <path d="M0,-26 Q16,-26 16,-14 Q16,-2 0,-2 Q-14,-2 -14,10 Q-14,22 0,22 Q14,22 14,30" fill="none" stroke="#d19900" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M0,-26 Q16,-26 16,-14 Q16,-2 0,-2 Q-14,-2 -14,10 Q-14,22 0,22 Q14,22 14,30" fill="none" stroke="#3d3525" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+          <!-- rectum -->
+          <rect x="-6" y="34" width="12" height="10" rx="5" fill="#3d3525" stroke="#d19900" stroke-width="1.8"/>
+        </svg>
+      </span>
+      <span>
+        <div class="brand-name" style="font-family:'Merriweather',serif;color:#01696f;">Gut Health Guide</div>
+        <div class="brand-sub" style="font-family:'Merriweather',serif;color:#01696f;">A personal wellness resource</div>
+      </span>
+    </a>
+    <div class="nav-right">
+      <button class="pill-btn" onclick="document.getElementById('checklists').scrollIntoView({behavior:'smooth'});const btn=document.querySelector('#checklists .acc-head');if(btn.getAttribute('aria-expanded')==='false'){btn.click();}">✅ Checklists</button>
+      <button class="pill-btn" id="themeToggle" aria-label="Toggle theme">🌙 Dark</button>
+    </div>
+  </div>
+</header>
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <div class="search-box">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input id="searchInput" type="search" placeholder="Search gut health topics…" autocomplete="off"/>
+    <button id="searchClear" aria-label="Clear search">✕</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div>
+    <div class="eyebrow">🥦 Practical habits &middot; 😌 Calm routines &middot; 🧠 Gut-brain support</div>
+    <h1>Gut Health Guide</h1>
+    <p class="hero-sub">Your gut is home to trillions of microbes that shape digestion, immunity, mood, and energy. This guide turns evidence-based research into clear, actionable habits — no fads, no resets, just consistent inputs that compound over time.</p>
+    <div class="badge-row">
+      <span class="badge">🌈 Diversity</span>
+      <span class="badge">🌾 Fiber</span>
+      <span class="badge">🥣 Fermented foods</span>
+      <span class="badge">💧 Hydration</span>
+      <span class="badge">🚶 Movement</span>
+      <span class="badge">😴 Sleep</span>
+      <span class="badge">😌 Stress</span>
+      <span class="badge">💊 Medications</span>
+    </div>
+  </div>
+  <aside class="hero-card">
+    <h2>Quick scan</h2>
+    <p class="sub">Key numbers to keep in mind.</p>
+    <div class="stats">
+      <div class="stat"><strong>25–30g</strong><span>Target daily fiber 🌾</span></div>
+      <div class="stat"><strong>7–9 hrs</strong><span>Sleep window 😴</span></div>
+      <div class="stat"><strong>150 mins</strong><span>Weekly movement 🚶</span></div>
+      <div class="stat"><strong>30 plants</strong><span>Weekly diversity goal 🌈</span></div>
+    </div>
+    <div class="callout">Small repeatable habits beat dramatic "gut reset" promises. Think marathon, not hackathon.</div>
+  </aside>
+</section>
+
+<!-- MAIN -->
+<div class="main-wrap" id="content">
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <h2>Contents</h2>
+      <nav class="sidebar-nav" aria-label="Page sections">
+        <a href="#foundations" data-section="foundations">🧬 Foundations</a>
+        <a href="#fiber" data-section="fiber">🌾 Fiber & Prebiotics</a>
+        <a href="#fermented" data-section="fermented">🥬 Fermented Foods</a>
+        <a href="#hydration" data-section="hydration">💧 Hydration</a>
+        <a href="#exercise" data-section="exercise">🚶 Exercise</a>
+        <a href="#sleep" data-section="sleep">😴 Sleep & Rhythms</a>
+        <a href="#stress" data-section="stress">😌 Stress Management</a>
+        <a href="#diet" data-section="diet">🌍 Diet Patterns</a>
+        <a href="#medications" data-section="medications">💊 Medications</a>
+        <a href="#checklists" data-section="checklists">✅ Checklists</a>
+      </nav>
+      <div class="progress-block">
+        <div class="progress-label">Checklist progress</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-meta" id="progressText">0 of 24 items completed</div>
+      </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="content">
+
+      <!-- FOUNDATIONS -->
+      <article class="section-card" id="foundations">
+        <button class="acc-head" aria-expanded="false" aria-controls="body-foundations">
+          <div>
+            <div class="acc-title"><span class="acc-emoji">🧬</span><span class="acc-label">Foundations</span></div>
+            <div class="acc-meta">What your gut actually is — and why it matters</div>
+          </div>
+          <span class="acc-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="acc-body" id="body-foundations">
+          <div class="acc-inner"><div class="acc-content">
+            <div class="prose">
+              <p>Your gut is far more than just digestion — it's home to a complex community of trillions of microbes (your gut microbiome) that impacts nearly every aspect of health. A balanced gut supports efficient digestion and nutrient absorption, helps train and regulate your immune system (around 70–80% of immune cells reside in the gut!), and even communicates with your brain through the gut-brain axis.</p>
+              <p>When your gut is healthy, you're more likely to feel good overall — better energy, better immunity, even better mood. Conversely, an imbalanced gut (dysbiosis) has been linked to issues like bloating, inflammation, and various diseases. The good news is that there are many practical steps you can take to improve your gut health starting today.</p>
+            </div>
+            <div class="two-col">
+              <div class="tip-card"><h3>What helps ✅</h3><p>Fiber-rich plants, prebiotics, fermented foods, hydration, movement, sleep, meal rhythm, and lower stress.</p></div>
+              <div class="tip-card"><h3>What hurts ⚠️</h3><p>Ultra-processed diets, heavy grazing, late-night eating, poor sleep, chronic stress, smoking, excess alcohol, and careless medication use.</p></div>
+            </div>
+          </div></div>
+        </div>
+      </article>
+
+      <!-- FIBER -->
+      <article class="section-card" id="fiber">
+        <button class="acc-head" aria-expanded="false" aria-controls="body-fiber">
+          <div>
+            <div class="acc-title"><span class="acc-emoji">🌾</span><span class="acc-label">Fiber & Prebiotics</span></div>
+            <div class="acc-meta">The cornerstone of gut health</div>
+          </div>
+          <span class="acc-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="acc-body" id="body-fiber">
+          <div class="acc-inner"><div class="acc-content">
+            <div class="prose">
+              <p>When it comes to gut health, fiber is your best friend. Dietary fiber is the indigestible part of plant foods that keeps your digestive system running smoothly. It adds bulk to stool and fuels the beneficial bacteria in your colon (acting as a prebiotic). Aim to get at least 25–30 grams of fiber per day from foods like vegetables, fruits, whole grains, legumes, nuts and seeds.</p>
+              <p>Include both soluble and insoluble fiber: Soluble fiber (found in oats, beans, lentils, apples) forms a gel in your gut and softens stool, while insoluble fiber (found in whole grains, veggie skins, nuts) adds bulk and helps food pass through more quickly. Go slow if you're not used to fiber — increase gradually over a few weeks and drink plenty of water, because without enough fluid, fiber can actually bind you up.</p>
+            </div>
+            <div class="two-col">
+              <div class="tip-card"><h3>Prebiotic superstars 🧄</h3><p>Garlic, onions, leeks, asparagus, bananas, artichokes — these contain FOS and pectin fibers that feed the bacteria you actually want more of.</p></div>
+              <div class="tip-card"><h3>Fiber supplements</h3><p>Wheat dextrin, pectins, and psyllium can help on busy days, but real food is always the primary route. Start small and pair with a full glass of water.</p></div>
+            </div>
+            <div class="detail-callout">Key takeaway: Make fiber a focal point of each meal. Swap refined grains for whole grains, choose whole fruits and veggies (with skins when edible), and include legumes a few times a week.</div>
+          </div></div>
+        </div>
+      </article>
+
+      <!-- FERMENTED -->
+      <article class="section-card" id="fermented">
+        <button class="acc-head" aria-expanded="false" aria-controls="body-fermented">
+          <div>
+            <div class="acc-title"><span class="acc-emoji">🥬</span><span class="acc-label">Fermented Foods & Probiotics</span></div>
+            <div class="acc-meta">Good bugs for your gut</div>
+          </div>
+          <span class="acc-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="acc-body" id="body-fermented">
+          <div class="acc-inner"><div class="acc-content">
+            <div class="prose">
+              <p>In addition to fiber, consuming "probiotics" — live beneficial bacteria — can support your gut health. Fermented foods are made by bacteria or yeast digesting the sugars in food, creating tangy, preserved products full of friendly microbes. Examples include yogurt and kefir (fermented milk drinks), kimchi and sauerkraut (fermented vegetables), kombucha (fermented tea), miso and tempeh (fermented soy), and certain pickles (fermented in brine). Studies have linked fermented food consumption with increased microbiome diversity and reduced inflammation.</p>
+              <p>When adding fermented foods, start small if you're not used to them (to avoid any initial excess gas). Aim to include a variety of fermented items in your diet; perhaps yogurt at breakfast, kombucha as a fizzy drink, or miso soup with dinner. Consistency matters since probiotic microbes don't typically colonize the gut permanently — you get benefits during and shortly after regular consumption.</p>
+            </div>
+            <div class="two-col">
+              <div class="tip-card"><h3>On probiotic supplements</h3><p>One size does not fit all. Specific strains confer specific benefits. Look for strain IDs with clinical evidence for your actual need — Bifidobacterium infantis 35624 for IBS, Saccharomyces boulardii for traveller's diarrhoea.</p></div>
+              <div class="tip-card"><h3>Food first</h3><p>For most people, regularly eating fermented foods and feeding good gut bugs with prebiotic fiber is a more holistic approach than supplements. You can't out-supplement a poor diet.</p></div>
+            </div>
+          </div></div>
+        </div>
+      </article>
+
+      <!-- HYDRATION -->
+      <article class="section-card" id="hydration">
+        <button class="acc-head" aria-expanded="false" aria-controls="body-hydration">
+          <div>
+            <div class="acc-title"><span class="acc-emoji">💧</span><span class="acc-label">Hydration</span></div>
+            <div class="acc-meta">Water: your gut's 2nd best friend</div>
+          </div>
+          <span class="acc-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="acc-body" id="body-hydration">
+          <div class="acc-inner"><div class="acc-content">
+            <div class="prose">
+              <p>Don't forget the simplest ingredient for gut health: water! Adequate hydration is crucial for your digestion and microbiome. Water helps break down food, dissolve soluble fiber, and keeps everything moving along smoothly. If you're not drinking enough, your colon can become dehydrated and pull excess water out of the stool, leading to hard, dry stools that are difficult to pass. In fact, not drinking enough fluid is a common cause of constipation. Fiber needs water to do its job — if you increase your fiber intake, also increase your fluids to prevent uncomfortable bloating or blockage.</p>
+              <p>Aim for at least 8 cups (64 oz) of hydrating fluids per day as a starting point. Keep in mind that all fluids count (herbal tea, water infused with fruit, broth-based soups), though water is best since it's free of sugar or additives. A good rule of thumb is to drink enough that your urine stays light yellow or clear.</p>
+            </div>
+            <div class="detail-callout">Practical tip: Carry a water bottle and sip throughout the day. Have a glass of water when you wake up and between meals. If plain water bores you, add a squeeze of citrus, cucumber slices, or herbs for a bit of flavour.</div>
+          </div></div>
+        </div>
+      </article>
+
+      <!-- EXERCISE -->
+      <article class="section-card" id="exercise">
+        <button class="acc-head" aria-expanded="false" aria-controls="body-exercise">
+          <div>
+            <div class="acc-title"><span class="acc-emoji">🚶</span><span class="acc-label">Exercise for a Happy Gut</span></div>
+            <div class="acc-meta">Movement as medicine for your microbiome</div>
+          </div>
+          <span class="acc-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="acc-body" id="body-exercise">
+          <div class="acc-inner"><div class="acc-content">
+            <div class="prose">
+              <p>Regular physical activity can improve digestion, help relieve constipation, and even shape your gut microbiome for the better. Movement stimulates intestinal muscle contractions, thereby promoting healthy gut motility. Studies show that people who are more physically active are less likely to be constipated, and one study found that getting 150–200 minutes per week of moderate exercise significantly reduced constipation risk. In one systematic review, 6 weeks of combined aerobic and resistance training boosted the abundance of beneficial microbial species in participants.</p>
+            </div>
+            <div class="two-col">
+              <div class="tip-card"><h3>Any movement counts 🏃</h3><p>Aim for at least 30 minutes of moderate exercise on most days — walking, jogging, cycling, swimming, dancing. Even everyday activities like gardening or taking the stairs help.</p></div>
+              <div class="tip-card"><h3>Yoga and core work 🧘</h3><p>Yoga poses gently massage abdominal organs and can relieve bloating, while also addressing stress — giving a double benefit for gut health.</p></div>
+              <div class="tip-card"><h3>Desk workers 💺</h3><p>If you sit for long periods, try to stand up and take a 5-minute movement break every hour. Prolonged sitting can slow gut transit.</p></div>
+              <div class="tip-card"><h3>Consistency matters 📅</h3><p>Exercise doesn't have to be all-or-nothing. Even a 20-minute daily walk around the neighbourhood can make a meaningful difference over time.</p></div>
+            </div>
+          </div></div>
+        </div>
+      </article>
+
+      <!-- SLEEP -->
+      <article class="section-card" id="sleep">
+        <button class="acc-head" aria-expanded="false" aria-controls="body-sleep">
+          <div>
+            <div class="acc-title"><span class="acc-emoji">😴</span><span class="acc-label">Sleep & Circadian Rhythms</span></div>
+            <div class="acc-meta">The gut-sleep connection you can't ignore</div>
+          </div>
+          <span class="acc-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="acc-body" id="body-sleep">
+          <div class="acc-inner"><div class="acc-content">
+            <div class="prose">
+              <p>Ever had a bad night's sleep and noticed your stomach acting up the next day? Sleep and gut health are tightly linked. The microbes in your gut have their own circadian rhythms and daily cycles, just like you do. Disrupting your sleep can disrupt your microbiome balance, and vice versa. Poor sleep or irregular sleep schedules have been associated with undesirable changes in gut bacteria and increased inflammation. Aim for 7–9 hours of sleep per night on a consistent schedule — even on weekends if possible.</p>
+              <p>Chrononutrition: a growing body of research suggests when you eat is nearly as important as what you eat for metabolic and gut health. Our digestion is optimised for daytime, and our bodies prefer to finish digesting long before we sleep. Practically speaking, this means front-loading your calories earlier in the day and avoiding very late-night meals. One meta-analysis of 29 trials found that earlier eating windows and consuming more calories in the morning led to greater weight loss and improved cholesterol and blood sugar levels.</p>
+            </div>
+            <div class="two-col">
+              <div class="tip-card"><h3>Sleep hygiene basics</h3><p>Keep your bedroom dark, cool, and quiet. Avoid screens and blue light for an hour before bed. Relax with a book, gentle stretches, or meditation.</p></div>
+              <div class="tip-card"><h3>Meal timing matters ⏰</h3><p>Try to eat dinner a few hours before bed and avoid constant late-night snacking. Allow gaps for the Migrating Motor Complex (MMC) to clean your gut.</p></div>
+            </div>
+            <div class="detail-callout">The Migrating Motor Complex is a cycle of gentle, wave-like contractions that occurs during fasting periods — roughly every 90–120 minutes when you're not eating. Think of it as a street-sweeper for your GI tract. Try to space meals 3–4 hours apart and avoid nibbling in between.</div>
+          </div></div>
+        </div>
+      </article>
+
+      <!-- STRESS -->
+      <article class="section-card" id="stress">
+        <button class="acc-head" aria-expanded="false" aria-controls="body-stress">
+          <div>
+            <div class="acc-title"><span class="acc-emoji">😌</span><span class="acc-label">Stress Management</span></div>
+            <div class="acc-meta">Calm mind, calm gut</div>
+          </div>
+          <span class="acc-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="acc-body" id="body-stress">
+          <div class="acc-inner"><div class="acc-content">
+            <div class="prose">
+              <p>Have you ever felt "butterflies" in your stomach when anxious, or had to run to the bathroom under stress? The gut-brain connection is very real. Stress can wreak havoc on your digestive system and microbiome if left unchecked. Chronic stress can even increase intestinal permeability (the "leaky gut" phenomenon) and shift your microbial balance in an unfavourable way — reducing beneficial Lactobacillus and Bifidobacteria. In susceptible folks, stress may trigger or worsen disorders like IBS. In fact, IBS is often considered a disorder of a dysregulated gut-brain axis.</p>
+              <p>On the flip side, learning to manage stress can significantly improve gut symptoms. Many people find that when they incorporate stress-reduction techniques, they experience less bloating, less discomfort, and more regular bowel habits. Remember, the gut and brain talk to each other constantly through the gut-brain axis. By soothing your mind, you also soothe your digestive tract.</p>
+            </div>
+            <div class="two-col">
+              <div class="tip-card"><h3>Mindfulness & breathing 🧘</h3><p>Even 10 minutes a day of mindfulness meditation or deep belly breathing stimulates the vagus nerve, promoting a relaxation response in the gut that can relieve cramping and improve digestion.</p></div>
+              <div class="tip-card"><h3>Exercise & yoga 🏃</h3><p>Physical activity reduces stress hormones and releases endorphins. Yoga in particular has been shown to help IBS patients by reducing anxiety and massaging the digestive tract.</p></div>
+              <div class="tip-card"><h3>Connect and unwind 🤝</h3><p>Spend time with friends and family who make you laugh (laughter is actually good for gut motility!), or engage in relaxing activities — read a book, listen to music, take a warm bath.</p></div>
+              <div class="tip-card"><h3>Professional help 👩‍⚕️</h3><p>If you're dealing with chronic stress, anxiety or depression, CBT and gut-directed therapy have shown to improve GI symptoms by changing how the brain interprets gut signals.</p></div>
+            </div>
+          </div></div>
+        </div>
+      </article>
+
+      <!-- DIET PATTERNS -->
+      <article class="section-card" id="diet">
+        <button class="acc-head" aria-expanded="false" aria-controls="body-diet">
+          <div>
+            <div class="acc-title"><span class="acc-emoji">🌍</span><span class="acc-label">Diet Patterns</span></div>
+            <div class="acc-meta">Mediterranean vs. Western — what the research shows</div>
+          </div>
+          <span class="acc-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="acc-body" id="body-diet">
+          <div class="acc-inner"><div class="acc-content">
+            <div class="prose">
+              <p>Research consistently shows that diet pattern matters for gut health. Diets emphasising whole, plant-based foods such as the Mediterranean diet are associated with higher microbial diversity and anti-inflammatory activity in the gut, whereas the typical Western diet (high in processed foods, added sugars, and saturated fats, but low in fiber) does the opposite.</p>
+              <p>Over time, eating lots of processed foods can encourage growth of "unhelpful" microbes that thrive on sugar and fat, potentially contributing to issues like obesity and metabolic problems. For a healthier gut, limit ultra-processed snacks and sugary drinks and base your diet around whole foods as much as possible. You don't have to be vegetarian or vegan — just shift the balance toward plants.</p>
+              <p>One of the best things you can do for your gut microbes is to eat a wide variety of plant foods. The famous American Gut Project study found that people who ate 30 or more different plant foods per week had much more diverse gut microbiomes than those who ate under 10 types per week. Each plant food — whether it's a veggie, fruit, whole grain, bean, nut or seed — contains unique fibers and chemicals that encourage certain microbes to grow.</p>
+            </div>
+            <div class="two-col">
+              <div class="tip-card"><h3>Polyphenols 🌈</h3><p>Colorful compounds in berries, tea, coffee, cocoa, herbs, olive oil, and red wine act like a superfood for certain beneficial microbes. Eat the rainbow — not just because it's pretty, but because those colors represent polyphenols that help keep your gut in balance.</p></div>
+              <div class="tip-card"><h3>Be sceptical of fads 🚩</h3><p>Expensive cleanses, colon detoxes, and over-hyped supplements often do more harm than good. A healthy gut doesn't require anything extreme — it requires sustainable habits. True gut health is a marathon, not a sprint.</p></div>
+            </div>
+          </div></div>
+        </div>
+      </article>
+
+      <!-- MEDICATIONS -->
+      <article class="section-card" id="medications">
+        <button class="acc-head" aria-expanded="false" aria-controls="body-medications">
+          <div>
+            <div class="acc-title"><span class="acc-emoji">💊</span><span class="acc-label">Medication Notes</span></div>
+            <div class="acc-meta">Be smart with gut-impacting drugs</div>
+          </div>
+          <span class="acc-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="acc-body" id="body-medications">
+          <div class="acc-inner"><div class="acc-content">
+            <div class="prose">
+              <p>Medications can be a hidden influence on gut health. Certain common drugs, especially when used long-term, can disrupt the gut's environment and microbiome. If you are regularly taking any gut-impacting medications, it's worth reviewing with your healthcare provider to ensure they're truly necessary and at the lowest effective dose.</p>
+            </div>
+            <div class="two-col">
+              <div class="tip-card"><h3>Antibiotics 💊</h3><p>They kill not only bad bacteria but also many of your good gut bacteria. Use only when absolutely needed for bacterial infections. If you do take a course, eat probiotic-rich foods or take Lactobacillus rhamnosus GG or Saccharomyces boulardii to reduce antibiotic-associated diarrhoea risk.</p></div>
+              <div class="tip-card"><h3>NSAIDs ⚠️</h3><p>Ibuprofen, naproxen, and aspirin irritate the GI lining. Chronic or heavy use can cause gastritis, stomach ulcers, and intestinal ulcers or bleeding. Use the lowest dose that helps, take with food, and avoid combining multiple NSAIDs.</p></div>
+              <div class="tip-card"><h3>PPIs (Proton Pump Inhibitors) 🧾</h3><p>Long-term use of omeprazole, lansoprazole, etc. is associated with decreased bacterial diversity, higher risk of C. diff infection, SIBO, and nutrient malabsorption (B12, magnesium, calcium). Use the lowest effective dose for the shortest period needed, and periodically reevaluate with your doctor.</p></div>
+              <div class="tip-card"><h3>Others to watch 🔍</h3><p>Steroids (can thin the gut lining), opioids (slow gut motility and cause constipation), metformin (can alter gut bacteria), and some hormonal therapies (subtle microbiome effects under study). Never stop prescribed meds on your own — but do have an informed conversation with your clinician.</p></div>
+            </div>
+            <div class="warn-callout">⚠️ This page is educational, not medical advice. Persistent symptoms, severe discomfort, bleeding, or major bowel changes should be reviewed by a qualified clinician.</div>
+          </div></div>
+        </div>
+      </article>
+
+      <!-- CHECKLISTS -->
+      <article class="section-card" id="checklists">
+        <button class="acc-head" aria-expanded="true" aria-controls="body-checklists">
+          <div>
+            <div class="acc-title"><span class="acc-emoji">✅</span><span class="acc-label">Interactive Checklists</span></div>
+            <div class="acc-meta">Track your daily and weekly gut habits</div>
+          </div>
+          <span class="acc-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="acc-body open" id="body-checklists">
+          <div class="acc-inner"><div class="acc-content">
+            <p style="color:var(--color-text-muted);font-size:var(--text-sm);margin-bottom:.25rem;">Tick as you go — small signals compound. Progress is tracked in the sidebar.</p>
+            <div class="checklist-grid">
+              <div class="cl-card">
+                <h3>Daily gut basics ✅</h3>
+                <div class="cl-items">
+                  <label class="cl-item"><input type="checkbox" class="tracker"><span>🌾 Ate fiber-rich foods across the day</span></label>
+                  <label class="cl-item"><input type="checkbox" class="tracker"><span>🧄 Included at least one prebiotic food</span></label>
+                  <label class="cl-item"><input type="checkbox" class="tracker"><span>🥣 Had a fermented food serving</span></label>
+                  <label class="cl-item"><input type="checkbox" class="tracker"><span>💧 Drank enough water to stay well hydrated</span></label>
+                  <label class="cl-item"><input type="checkbox" class="tracker"><span>🍽️ Ate meals at reasonable, regular times</span></label>
+                  <label class="cl-item"><input type="checkbox" class="tracker"><span>🌙 Avoided heavy late-night snacking</span></label>
+                </div>
+              </div>
+              <div class="cl-card">
+                <h3>Lifestyle rhythm 🔁</h3>
+                <div class="cl-items">
+                  <label class="cl-item"><input type="checkbox" class="tracker"><span>🚶 Moved my body for at least 30 minutes</span></label>
+                  <label class="cl-item"><input type="checkbox" class="tracker"><span>🪑 Broke up long periods of sitting</span></label>
+                  <label class="cl-item"><input type="checkbox" class="tracker"><span>😴 Protected a 7–9 hour sleep window</span></label>
+                  <label class="cl-item"><input type="checkbox" class="tracker"><span>📵 Reduced screens before bed</span></label>
+                  <label class="cl-item"><input type="checkbox" class="tracker"><span>😌 Did one calming activity for stress</span></label>
+                  <label class="cl-item"><input type="checkbox" class="tracker"><span>☀️ Aligned eating with a sensible daily rhythm</span></label>
+                </div>
+              </div>
+              <div class="cl-card">
+                <h3>Weekly microbiome scorecard 🌈</h3>
+                <div class="cl-items">
+                  <label class="cl-item"><input type="checkbox" class="tracker"><span>🥬 Added new plant foods this week</span></label>
+                  <label class="cl-item"><input type="checkbox" class="tracker"><span>🫘 Ate beans, legumes, or whole grains several times</span></label>
+                  <label class="cl-item"><input type="checkbox" class="tracker"><span>🍓 Included colourful fruit or polyphenol-rich foods</span></label>
+                  <label class="cl-item"><input type="checkbox" class="tracker"><span>🚫 Kept ultra-processed foods in check</span></label>
+                  <label class="cl-item"><input type="checkbox" class="tracker"><span>🍷 Kept alcohol moderate and not excessive</span></label>
+                  <label class="cl-item"><input type="checkbox" class="tracker"><span>🚭 Avoided smoking or supported quitting</span></label>
+                </div>
+              </div>
+              <div class="cl-card">
+                <h3>Medication awareness 🧠</h3>
+                <div class="cl-items">
+                  <label class="cl-item"><input type="checkbox" class="tracker"><span>💊 Used antibiotics only when genuinely necessary</span></label>
+                  <label class="cl-item"><input type="checkbox" class="tracker"><span>🩹 Used NSAIDs thoughtfully, not casually long term</span></label>
+                  <label class="cl-item"><input type="checkbox" class="tracker"><span>🧾 Reviewed acid-suppression meds where relevant</span></label>
+                  <label class="cl-item"><input type="checkbox" class="tracker"><span>👩‍⚕️ Flagged persistent symptoms for clinical advice</span></label>
+                  <label class="cl-item"><input type="checkbox" class="tracker"><span>🧪 Stayed sceptical of extreme cleanses or fads</span></label>
+                  <label class="cl-item"><input type="checkbox" class="tracker"><span>📌 Matched any supplements to an actual need</span></label>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+      </article>
+
+      <div class="no-results" id="noResults">
+        <p style="font-size:1.5rem">🔍</p>
+        <p>No sections match your search. Try a different keyword.</p>
+      </div>
+    </main>
+  </div>
+</div>
+
+<footer>
+  <p>A personal wellness resource · Educational purposes only · Not medical advice · Updated June 2026</p>
+</footer>
+
+<script>
+  // ── THEME ──
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeToggle');
+  let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  root.setAttribute('data-theme', theme);
+  themeBtn.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+  themeBtn.addEventListener('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', theme);
+    themeBtn.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+  });
+
+  // ── ACCORDIONS ──
+  document.querySelectorAll('.acc-head').forEach(btn => {
+    const bodyId = btn.getAttribute('aria-controls');
+    const body = document.getElementById(bodyId);
+    const isOpen = btn.getAttribute('aria-expanded') === 'true';
+    if (isOpen) body.classList.add('open');
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', !expanded);
+      body.classList.toggle('open', !expanded);
+    });
+  });
+
+  // ── CHECKLIST STRIKETHROUGH ──
+  document.querySelectorAll('.cl-item input').forEach(cb => {
+    cb.addEventListener('change', () => {
+      cb.closest('.cl-item').classList.toggle('done', cb.checked);
+      updateProgress();
+    });
+  });
+
+  // ── PROGRESS ──
+  const fill = document.getElementById('progressFill');
+  const progressText = document.getElementById('progressText');
+  function updateProgress() {
+    const all = [...document.querySelectorAll('.tracker')];
+    const done = all.filter(b => b.checked).length;
+    fill.style.width = Math.round((done / all.length) * 100) + '%';
+    progressText.textContent = `${done} of ${all.length} items completed`;
+  }
+  updateProgress();
+
+  // ── ACTIVE SIDEBAR LINK (scroll spy) ──
+  const sections = document.querySelectorAll('.section-card[id]');
+  const sideLinks = document.querySelectorAll('.sidebar-nav a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        sideLinks.forEach(a => {
+          a.classList.toggle('active', a.dataset.section === entry.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => observer.observe(s));
+
+  // ── SEARCH ──
+  const searchInput = document.getElementById('searchInput');
+  const clearBtn = document.getElementById('searchClear');
+  const noResults = document.getElementById('noResults');
+
+  function doSearch(term) {
+    const q = term.trim().toLowerCase();
+    clearBtn.style.display = q ? 'block' : 'none';
+    let visibleCount = 0;
+
+    sections.forEach(card => {
+      const text = card.textContent.toLowerCase();
+      const match = !q || text.includes(q);
+      card.style.display = match ? '' : 'none';
+      if (match) {
+        visibleCount++;
+        if (q) {
+          const btn = card.querySelector('.acc-head');
+          btn.setAttribute('aria-expanded', 'true');
+          card.querySelector('.acc-body').classList.add('open');
+        }
+      }
+    });
+
+    noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+  }
+
+  searchInput.addEventListener('input', e => doSearch(e.target.value));
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    doSearch('');
+    searchInput.focus();
+  });
+</script>
+</body>
+</html>
